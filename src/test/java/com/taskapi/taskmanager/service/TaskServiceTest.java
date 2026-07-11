@@ -65,6 +65,17 @@ public class TaskServiceTest {
         assertThat(result.get().getTitle()).isEqualTo("Test Task");
         verify(taskRepository, times(1)).findById(1L);
     }
+
+    @Test
+    public void testGetTasksByStatus() {
+        List<Task> completedTasks = List.of(task);
+        when(taskRepository.findByCompleted(true)).thenReturn(completedTasks);
+
+        List<Task> result = taskService.getTasksByStatus(true);
+
+        assertThat(result).containsExactly(task);
+        verify(taskRepository, times(1)).findByCompleted(true);
+    }
     
     @Test
     public void testGetTaskById_NotFound() {

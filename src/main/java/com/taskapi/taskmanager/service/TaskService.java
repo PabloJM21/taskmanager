@@ -18,6 +18,11 @@ public class TaskService {
         return taskRepository.findAll();
     }
 
+    // Get tasks filtered by completion status
+    public List<Task> getTasksByStatus(boolean completed) {
+        return taskRepository.findByCompleted(completed);
+    }
+
     // Get task by ID
     public Optional<Task> getTaskById(Long id) {
         return taskRepository.findById(id);

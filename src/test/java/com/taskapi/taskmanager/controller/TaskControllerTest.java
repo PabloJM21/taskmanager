@@ -77,6 +77,24 @@ public class TaskControllerTest {
         
         verify(taskService, times(1)).getTaskById(1L);
     }
+
+    @Test
+    public void testGetTasksByCompletedStatus() throws Exception {
+        Task completedTask = new Task();
+        completedTask.setId(2L);
+        completedTask.setTitle("Completed Task");
+        completedTask.setCompleted(true);
+
+        when(taskService.getTasksByStatus(true)).thenReturn(List.of(completedTask));
+
+        mockMvc.perform(get("/api/tasks").param("completed", "true"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(1)))
+                .andExpect(jsonPath("$[0].title", is("Completed Task")))
+                .andExpect(jsonPath("$[0].completed", is(true)));
+
+        verify(taskService, times(1)).getTasksByStatus(true);
+    }
     
     @Test
     public void testGetTaskById_NotFound() throws Exception {

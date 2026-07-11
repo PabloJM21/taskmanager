@@ -16,10 +16,14 @@ public class TaskController {
     @Autowired
     private TaskService taskService;
 
-    // GET api/tasks (gets all tasks)
+    // GET api/tasks (gets all tasks or filters by completed status)
     @GetMapping
-    public List<Task> getAllTasks() {
-        return taskService.getAllTasks();
+    public ResponseEntity<List<Task>> getTasks(@RequestParam(required = false) Boolean completed) {
+        if (completed == null) {
+            return ResponseEntity.ok(taskService.getAllTasks());
+        }
+
+        return ResponseEntity.ok(taskService.getTasksByStatus(completed));
     }
 
     // GET /api/tasks/{id} (gets task by ID)

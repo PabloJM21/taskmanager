@@ -8,7 +8,7 @@ import java.util.List;
 
 @Repository
 public interface TaskRepository extends JpaRepository<Task, Long> {
-    // Find all of the completed tasks...
+    // Find tasks by completion status
     List<Task> findByCompleted(Boolean completed);
 
     // Find tasks by title containing a word

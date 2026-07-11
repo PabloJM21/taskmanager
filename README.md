@@ -7,6 +7,7 @@ A production-ready REST API for managing tasks, built with Spring Boot and Postg
 ## 🚀 Features
 
 - ✅ Full CRUD operations for task management
+- ✅ Filter tasks by completion status via query parameter
 - ✅ RESTful API design with proper HTTP status codes
 - ✅ PostgreSQL database with JPA/Hibernate
 - ✅ Input validation with Bean Validation
@@ -29,7 +30,7 @@ A production-ready REST API for managing tasks, built with Spring Boot and Postg
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| GET | `/api/tasks` | Get all tasks |
+| GET | `/api/tasks` | Get all tasks or filter by completion status (`?completed=true` / `?completed=false`) |
 | GET | `/api/tasks/{id}` | Get task by ID |
 | POST | `/api/tasks` | Create new task |
 | PUT | `/api/tasks/{id}` | Update existing task |

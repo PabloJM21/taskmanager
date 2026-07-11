@@ -79,6 +79,26 @@ public class TaskRepositoryTest {
     }
 
     @Test
+    public void testFindTasksByCompletedStatus() {
+        Task openTask = new Task();
+        openTask.setTitle("Open Task");
+        openTask.setCompleted(false);
+
+        Task completedTask = new Task();
+        completedTask.setTitle("Completed Task");
+        completedTask.setCompleted(true);
+
+        taskRepository.save(openTask);
+        taskRepository.save(completedTask);
+
+        List<Task> completedTasks = taskRepository.findByCompleted(true);
+
+        assertThat(completedTasks).hasSize(1);
+        assertThat(completedTasks.get(0).getTitle()).isEqualTo("Completed Task");
+        assertThat(completedTasks.get(0).getCompleted()).isTrue();
+    }
+
+    @Test
     public void testDeleteTask() {
         Task task = new Task();
         task.setTitle("Delete");
